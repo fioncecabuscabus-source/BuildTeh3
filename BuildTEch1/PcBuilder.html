@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Builder - BuildTech</title>
+    <!-- FAVICON - ADD THIS LINE -->
+  <link rel="icon" type="image/png" href="Logo/Buildtech2.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="logo-container">
+    <a href="Home.html">
+      <img src="Logo/Buildtech2.png" alt="Website Logo" class="logo">
+    </a>
+    <div class="logo-text">
+      <div class="logo-title">BUILDTECH</div>
+      <div class="logo-subtitle">Build your own PC</div>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." class="search-bar">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <!-- Profile Icon -->
+    <div class="profile-icon" id="profile-icon" title="Login">
+      <img src="Logo/profile.png" alt="No Profile">
+    </div>
+
+    <!-- Cart -->
+    <a href="Cart.html">
+      <div class="cart">🛒</div>
+    </a>
+    <a href="" style="color: white; text-decoration: none; padding: 10px 15px; background: rgba(0,123,255,0.2); border-radius: 4px; margin: 0 10px;">
+      <i class="fas fa-comments"></i> Chat Us
+    </a>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-menu">
+    <a href="PcBuilder.html">PC Builder</a>
+    <a href="PcGalery.html">PC Gallery</a>
+    <a href="powerBuild.html">Power Build</a>
+    <a href="laptop.html">Laptops</a>
+    <a href="PcParts.html">PC Parts</a>
+  </div>
+
+  <!-- Brands Section -->
+  <div class="brands">
+    <a href="AsusBrand.html"><div class="brand-box"><img src="brandlogo/asus.webp" alt="ASUS"></div></a>
+    <a href="gigabyte.html"><div class="brand-box"><img src="brandlogo/gigabyte.webp" alt="Gigabyte"></div></a>
+    <a href="msi.html"><div class="brand-box"><img src="brandlogo/msi.jpg" alt="MSI"></div></a>
+    <a href="amd.html"><div class="brand-box"><img src="brandlogo/amd.jpg" alt="AMD"></div></a>
+    <a href="nvidia.html"><div class="brand-box"><img src="brandlogo/nvidia.jpg" alt="NVIDIA"></div></a>
+  </div>
+
+  <!-- PC Builder Container -->
+  <div class="pc-builder-container">
+    <!-- Header -->
+    <div class="pc-builder-header">
+      <h1>PC Builder</h1>
+      <p>Build your dream PC by selecting components. Start with a processor!</p>
+    </div>
+
+    <!-- Build List -->
+    <div class="build-list">
+      <table class="component-table">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Component</th>
+            <th style="width: 25%;">Product</th>
+            <th style="width: 30%;">Details</th>
+            <th style="width: 15%;">Price</th>
+            <th style="width: 10%;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- PROCESSOR (Required - Start here) -->
+          <tr>
+            <td>
+              <div class="component-label">PROCESSOR *</div>
+              <div class="component-note">Required - Choose your CPU first (Intel or AMD)</div>
+            </td>
+            <td>
+              <span class="product-name" id="processor-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="processor-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="processor-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('processor')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- MOTHERBOARD (Required) -->
+          <tr>
+            <td>
+              <div class="component-label">MOTHERBOARD *</div>
+              <div class="component-note">Required - Compatible with your CPU choice</div>
+            </td>
+            <td>
+              <span class="product-name" id="motherboard-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="motherboard-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="motherboard-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('motherboard')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- MEMORY (Required) -->
+          <tr>
+            <td>
+              <div class="component-label">MEMORY (RAM) *</div>
+              <div class="component-note">Required - DDR5 RAM</div>
+            </td>
+            <td>
+              <span class="product-name" id="memory-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="memory-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="memory-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('memory')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- GPU (Required) -->
+          <tr>
+            <td>
+              <div class="component-label">GPU (GRAPHICS CARD) *</div>
+              <div class="component-note">Required - NVIDIA RTX or AMD Radeon</div>
+            </td>
+            <td>
+              <span class="product-name" id="gpu-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="gpu-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="gpu-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('gpu')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- SSD (Required) -->
+          <tr>
+            <td>
+              <div class="component-label">SSD (STORAGE) *</div>
+              <div class="component-note">Required - NVMe SSD</div>
+            </td>
+            <td>
+              <span class="product-name" id="ssd-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="ssd-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="ssd-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('ssd')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- PSU (Required) -->
+          <tr>
+            <td>
+              <div class="component-label">PSU (POWER SUPPLY) *</div>
+              <div class="component-note">Required - 1000W or higher</div>
+            </td>
+            <td>
+              <span class="product-name" id="psu-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="psu-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="psu-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('psu')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- CPU COOLER (Required) -->
+          <tr>
+            <td>
+              <div class="component-label">CPU COOLER *</div>
+              <div class="component-note">Required - Liquid or Air cooling</div>
+            </td>
+            <td>
+              <span class="product-name" id="cooler-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="cooler-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="cooler-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('cooler')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- CASE (Required) -->
+          <tr>
+            <td>
+              <div class="component-label">PC CASE *</div>
+              <div class="component-note">Required - Gaming or Workstation case</div>
+            </td>
+            <td>
+              <span class="product-name" id="casing-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="casing-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="casing-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('casing')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- MONITOR (Optional) -->
+          <tr>
+            <td>
+              <div class="component-label">MONITOR</div>
+              <div class="component-note">Optional - 27" or 32" display</div>
+            </td>
+            <td>
+              <span class="product-name" id="monitor-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="monitor-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="monitor-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('monitor')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- KEYBOARD (Optional) -->
+          <tr>
+            <td>
+              <div class="component-label">KEYBOARD</div>
+              <div class="component-note">Optional - Mechanical gaming or professional</div>
+            </td>
+            <td>
+              <span class="product-name" id="keyboard-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="keyboard-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="keyboard-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('keyboard')">
+                + Add
+              </button>
+            </td>
+          </tr>
+
+          <!-- MOUSE (Optional) -->
+          <tr>
+            <td>
+              <div class="component-label">MOUSE</div>
+              <div class="component-note">Optional - Gaming or precision mouse</div>
+            </td>
+            <td>
+              <span class="product-name" id="mouse-product">-</span>
+            </td>
+            <td>
+              <span class="product-details" id="mouse-details">-</span>
+            </td>
+            <td>
+              <span class="product-price" id="mouse-price">₱0</span>
+            </td>
+            <td>
+              <button class="add-component-btn" onclick="openComponentSelection('mouse')">
+                + Add
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Summary Section -->
+      <div class="build-summary">
+        <div class="summary-label">TOTAL BUILD PRICE</div>
+        <div class="summary-amount" id="subtotal">₱0</div>
+      </div>
+
+      <!-- Add to Cart Button -->
+      <button id="addBuilderToCartBtn" class="add-to-cart-btn" onclick="addBuilderToCart()" style="display: none; margin-top: 20px;">
+         Add Complete PC Build to Cart
+      </button>
+    </div>
+  </div>
+  <!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>About Us</h3>
+      <p>BuildTech is your one-stop shop for all your PC building needs. We provide high-quality components and expert advice to help you build your dream PC.</p>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>Email: support@buildtech.com</p>
+      <p>Phone: +63 912 345 6789</p>
+      <p>Address: 123 Tech Street, Manila, Philippines</p>
+    </div>
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 BuildTech. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script src="function.js"></script>
+</body>
+</html>

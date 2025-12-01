@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Chat - BuildTech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f2f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .chat-container {
+      display: flex;
+      height: 100vh;
+      background: white;
+    }
+
+    .chat-sidebar {
+      width: 300px;
+      background: white;
+      border-right: 1px solid #e0e0e0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 20px;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .chat-header h2 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .chat-header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .chat-search {
+      padding: 15px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .chat-search input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .chat-search input:focus {
+      border-color: #007bff;
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      list-style: none;
+    }
+
+    .chat-item {
+      padding: 15px;
+      border-bottom: 1px solid #f0f2f5;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-item:hover {
+      background: #f8f9fa;
+    }
+
+    .chat-item.active {
+      background: #e8f4fd;
+      border-left: 4px solid #007bff;
+    }
+
+    .chat-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-item-name {
+      font-weight: 600;
+      color: #1e3c72;
+      font-size: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-item-message {
+      font-size: 12px;
+      color: #999;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 5px;
+    }
+
+    .chat-item-time {
+      font-size: 11px;
+      color: #ccc;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    .chat-unread {
+      width: 20px;
+      height: 20px;
+      background: #dc3545;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Main Chat Area */
+    .chat-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-window-header {
+      padding: 20px;
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-window-header h3 {
+      color: #1e3c72;
+      font-size: 16px;
+    }
+
+    .chat-window-header p {
+      color: #999;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .chat-window-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-chat-action {
+      background: none;
+      border: none;
+      color: #999;
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .btn-chat-action:hover {
+      color: #007bff;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .chat-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #999;
+      text-align: center;
+    }
+
+    .chat-empty-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .message {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      animation: messageSlide 0.3s ease-out;
+    }
+
+    @keyframes messageSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.sent {
+      justify-content: flex-end;
+    }
+
+    .message.received {
+      justify-content: flex-start;
+    }
+
+    .message-bubble {
+      max-width: 60%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      word-wrap: break-word;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .message.sent .message-bubble {
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.received .message-bubble {
+      background: #f0f2f5;
+      color: #333;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message-time {
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    /* Chat Input */
+    .chat-input-area {
+      padding: 15px 20px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input-wrapper {
+      flex: 1;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .chat-input-wrapper input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      outline: none;
+      font-size: 14px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      resize: none;
+      max-height: 100px;
+    }
+
+    .chat-input-wrapper input:focus {
+      border-color: #007bff;
+    }
+
+    .btn-send {
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+    }
+
+    .btn-send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .chat-sidebar {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 999;
+      }
+
+      .chat-sidebar.active {
+        display: flex;
+      }
+
+      .chat-main {
+        width: 100%;
+      }
+
+      .message-bubble {
+        max-width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Sidebar -->
+    <div class="chat-sidebar" id="chatSidebar">
+      <div class="chat-header">
+        <h2>Messages</h2>
+        <p id="userStatus">Loading...</p>
+      </div>
+
+      <div class="chat-search">
+        <input type="text" id="searchInput" placeholder="Search conversations...">
+      </div>
+
+      <ul class="chat-list" id="chatList">
+        <li class="chat-item"><p style="color: #999;">No conversations yet</p></li>
+      </ul>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="chat-main">
+      <div class="chat-window-header">
+        <div>
+          <h3 id="chatWindowTitle">BuildTech Support</h3>
+          <p id="chatWindowStatus">Active now</p>
+        </div>
+        <div class="chat-window-actions">
+          <button class="btn-chat-action" onclick="closeChatSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-empty">
+          <div>
+            <div class="chat-empty-icon"><i class="fas fa-comments"></i></div>
+            <p>Start chatting with BuildTech Support</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <input 
+            type="text" 
+            id="messageInput" 
+            placeholder="Type your message..."
+          >
+          <button class="btn-send" id="sendBtn">
+            <i class="fas fa-paper-plane"></i>
+            <span>Send</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ <!-- Find this section and REPLACE it: -->
+
+<script>
+  // Chat variables
+  let currentUser = null;
+  let currentChatId = null;
+  let allChats = {};
+  let autoRefreshInterval = null;
+
+  // Initialize on page load - FIXED
+  window.addEventListener('load', function() {
+    console.log('Chat page loaded');
+    
+    // Check if user is logged in
+    currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    
+    if (!currentUser) {
+      console.log('No user logged in, redirecting to login...');
+      alert('Please login first');
+      window.location.href = 'Login.html';
+      return;
+    }
+
+    console.log('User logged in:', currentUser.email);
+    document.getElementById('userStatus').textContent = currentUser.email;
+    
+    // Create chat with admin if doesn't exist
+    initializeCustomerChat();
+    
+    // Load all chats
+    loadChats();
+    
+    // Setup event listeners
+    const sendBtn = document.getElementById('sendBtn');
+    const messageInput = document.getElementById('messageInput');
+    
+    if (sendBtn) {
+      sendBtn.addEventListener('click', sendMessage);
+    }
+    
+    if (messageInput) {
+      messageInput.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          sendMessage();
+        }
+      });
+    }
+    
+    // Auto-refresh chats
+    autoRefreshInterval = setInterval(loadChats, 2000);
+  });
+
+  // ===== INITIALIZE CUSTOMER CHAT =====
+  function initializeCustomerChat() {
+    const chatId = `${currentUser.id}-admin`;
+    const customerChatsKey = `chats-${currentUser.id}`;
+    let customerChats = JSON.parse(localStorage.getItem(customerChatsKey)) || {};
+    
+    if (!customerChats[chatId]) {
+      customerChats[chatId] = {
+        otherUserId: 'admin',
+        otherUserName: 'BuildTech Support',
+        messages: [],
+        lastMessage: { text: 'Start conversation', time: new Date().toISOString() }
+      };
+      localStorage.setItem(customerChatsKey, JSON.stringify(customerChats));
+      console.log('Chat initialized with admin');
+    }
+    
+    // Auto-select first chat
+    currentChatId = chatId;
+    selectChat(chatId);
+  }
+
+  // ===== LOAD CHATS =====
+  function loadChats() {
+    if (!currentUser) return;
+    
+    const chatsKey = `chats-${currentUser.id}`;
+    allChats = JSON.parse(localStorage.getItem(chatsKey)) || {};
+
+    displayChatList();
+    
+    if (currentChatId && allChats[currentChatId]) {
+      displayChatMessages();
+    }
+  }
+
+  // ===== DISPLAY CHAT LIST =====
+  function displayChatList() {
+    const chatList = document.getElementById('chatList');
+    if (!chatList) return;
+    
+    const chatIds = Object.keys(allChats).sort((a, b) => 
+      new Date(allChats[b].lastMessage?.time || 0) - new Date(allChats[a].lastMessage?.time || 0)
+    );
+
+    if (chatIds.length === 0) {
+      chatList.innerHTML = '<li class="chat-item"><p style="color: #999;">No conversations yet</p></li>';
+      return;
+    }
+
+    let html = '';
+    chatIds.forEach(chatId => {
+      const chat = allChats[chatId];
+      const unreadCount = chat.messages.filter(m => m.isRead === false && m.sender !== currentUser.id).length;
+      const lastMsg = chat.lastMessage || { text: 'No messages', time: new Date().toISOString() };
+      const msgTime = new Date(lastMsg.time).toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' });
+
+      html += `
+        <li class="chat-item ${currentChatId === chatId ? 'active' : ''}" onclick="selectChat('${chatId}')">
+          <div class="chat-item-content">
+            <div class="chat-item-name">${chat.otherUserName}</div>
+            <div class="chat-item-message">${lastMsg.text.substring(0, 30)}...</div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
+            <div class="chat-item-time">${msgTime}</div>
+            ${unreadCount > 0 ? `<div class="chat-unread">${unreadCount}</div>` : ''}
+          </div>
+        </li>
+      `;
+    });
+
+    chatList.innerHTML = html;
+  }
+
+  // ===== SELECT CHAT =====
+  function selectChat(chatId) {
+    currentChatId = chatId;
+    const chat = allChats[chatId];
+
+    if (!chat) return;
+
+    // Mark messages as read
+    chat.messages.forEach(m => {
+      if (m.sender !== currentUser.id) {
+        m.isRead = true;
+      }
+    });
+    saveChats();
+
+    // Update header
+    document.getElementById('chatWindowTitle').textContent = chat.otherUserName;
+    document.getElementById('chatWindowStatus').textContent = 'Active now';
+
+    // Display messages
+    displayChatMessages();
+
+    // Close sidebar on mobile
+    if (window.innerWidth < 768) {
+      closeChatSidebar();
+    }
+  }
+
+  // ===== DISPLAY CHAT MESSAGES =====
+  function displayChatMessages() {
+    const chat = allChats[currentChatId];
+    const messagesDiv = document.getElementById('chatMessages');
+
+    if (!chat || chat.messages.length === 0) {
+      messagesDiv.innerHTML = `
+        <div class="chat-empty">
+          <div>
+            <div class="chat-empty-icon"><i class="fas fa-comments"></i></div>
+            <p>Start chatting with BuildTech Support</p>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    let html = '';
+    chat.messages.forEach(msg => {
+      const msgTime = new Date(msg.time).toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' });
+      const isFromCurrentUser = msg.sender === currentUser.id;
+
+      html += `
+        <div class="message ${isFromCurrentUser ? 'sent' : 'received'}">
+          <div>
+            <div class="message-bubble">${escapeHtml(msg.text)}</div>
+            <div class="message-time">${msgTime}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    messagesDiv.innerHTML = html;
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  // ===== SEND MESSAGE =====
+  function sendMessage() {
+    const messageInput = document.getElementById('messageInput');
+    const messageText = messageInput.value.trim();
+
+    if (!messageText || !currentChatId) return;
+
+    const chatsKey = `chats-${currentUser.id}`;
+    allChats = JSON.parse(localStorage.getItem(chatsKey)) || {};
+    
+    if (!allChats[currentChatId]) return;
+
+    const chat = allChats[currentChatId];
+    const message = {
+      sender: currentUser.id,
+      text: messageText,
+      time: new Date().toISOString(),
+      isRead: false
+    };
+
+    chat.messages.push(message);
+    chat.lastMessage = { text: messageText, time: new Date().toISOString() };
+
+    // Save to customer's chat
+    saveChats();
+
+    // Also save to admin's chat
+    const adminChatsKey = `chats-admin-default`;
+    let adminChats = JSON.parse(localStorage.getItem(adminChatsKey)) || {};
+    
+    const adminChatId = `${currentUser.id}-admin-default`;
+    if (!adminChats[adminChatId]) {
+      adminChats[adminChatId] = {
+        otherUserId: currentUser.id,
+        otherUserName: currentUser.name || currentUser.email,
+        messages: [],
+        lastMessage: {}
+      };
+    }
+    
+    adminChats[adminChatId].messages.push(message);
+    adminChats[adminChatId].lastMessage = { text: messageText, time: new Date().toISOString() };
+    localStorage.setItem(adminChatsKey, JSON.stringify(adminChats));
+
+    messageInput.value = '';
+    displayChatMessages();
+    loadChats();
+  }
+
+  // ===== SAVE CHATS =====
+  function saveChats() {
+    const chatsKey = `chats-${currentUser.id}`;
+    localStorage.setItem(chatsKey, JSON.stringify(allChats));
+  }
+
+  // ===== ESCAPE HTML =====
+  function escapeHtml(text) {
+    const map = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+  }
+
+  // ===== CLOSE SIDEBAR =====
+  function closeChatSidebar() {
+    document.getElementById('chatSidebar').classList.remove('active');
+  }
+
+  // ===== CLEANUP =====
+  window.addEventListener('beforeunload', function() {
+    if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - BuildTech</title>
+  <!-- FAVICON - ADD THIS LINE -->
+  <link rel="icon" type="image/png" href="Logo/Buildtech2.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* PROFESSIONAL POPUP OVERLAY */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .popup-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* POPUP BOX */
+    .popup-box {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      border-radius: 12px;
+      padding: 25px;
+      width: 90%;
+      max-width: 320px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.3s ease;
+      text-align: center;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* SMALL IMAGE */
+    .popup-image-section {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .popup-character-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    /* MESSAGE SECTION */
+    .popup-content-section {
+      color: white;
+    }
+
+    .popup-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .popup-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      margin: 0 0 8px 0;
+    }
+
+    .popup-message {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+      margin: 0 0 20px 0;
+    }
+
+    /* POPUP ACTIONS */
+    .popup-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .popup-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .popup-btn-primary {
+      background: #3498db;
+      color: white;
+      flex: 1;
+    }
+
+    .popup-btn-primary:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+
+    .popup-btn-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex: 1;
+    }
+
+    .popup-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <!-- GENERIC POPUP -->
+  <div class="popup-overlay" id="genericPopup">
+    <div class="popup-box">
+      <div class="popup-image-section">
+        <img src="ADS/changli.png" alt="Character" class="popup-character-img">
+      </div>
+
+      <div class="popup-content-section">
+        <div class="popup-icon" id="popupIcon">⚠️</div>
+        <h2 class="popup-title" id="popupTitle">Alert</h2>
+        <p class="popup-message" id="popupMessage">Message here</p>
+
+        <div class="popup-actions" id="popupActions">
+          <!-- Buttons will be inserted here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="logo-container">
+    <a href="Home.html">
+      <img src="Logo/Buildtech2.png" alt="Website Logo" class="logo">
+    </a>
+    <div class="logo-text">
+      <div class="logo-title">BUILDTECH</div>
+      <div class="logo-subtitle">Build your own PC</div>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." class="search-bar">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <div class="profile-icon" id="profile-icon" title="Login">
+      <img src="Logo/profile.png" alt="No Profile">
+    </div>
+
+    <a href="Cart.html">
+      <div class="cart">🛒</div>
+    </a>
+    <a href="#" style="color: white; text-decoration: none; padding: 10px 15px; background: rgba(0,123,255,0.2); border-radius: 4px; margin: 0 10px;">
+      <i class="fas fa-comments"></i> Chat Us
+    </a>
+    
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-menu">
+    <a href="PcBuilder.html">PC Builder</a>
+    <a href="PcGalery.html">PC Gallery</a>
+    <a href="powerBuild.html">Power Build</a>
+    <a href="laptop.html">Laptops</a>
+    <a href="PcParts.html">PC Parts</a>
+  </div>
+
+    <!-- Brands Section -->
+  <div class="brands">
+    <a href="AsusBrand.html"><div class="brand-box"><img src="brandlogo/asus.webp" alt="ASUS"></div></a>
+    <a href="gigabyte.html"><div class="brand-box"><img src="brandlogo/gigabyte.webp" alt="Gigabyte"></div></a>
+    <a href="msi.html"><div class="brand-box"><img src="brandlogo/msi.jpg" alt="MSI"></div></a>
+    <a href="amd.html"><div class="brand-box"><img src="brandlogo/amd.jpg" alt="AMD"></div></a>
+    <a href="nvidia.html"><div class="brand-box"><img src="brandlogo/nvidia.jpg" alt="NVIDIA"></div></a>
+  </div>
+
+
+  <!-- Cart Section -->
+  <section class="cart-section">
+    <h2>Shopping Cart</h2>
+    
+    <!-- Select All / Deselect All -->
+    <div class="cart-controls">
+      <label class="select-all-label">
+        <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()">
+        <span>Select All</span>
+      </label>
+      <span id="selectedCount" class="selected-count">0 items selected</span>
+    </div>
+
+    <!-- Cart Table -->
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th style="width: 5%;">Select</th>
+          <th style="width: 40%;">Product</th>
+          <th style="width: 15%;">Price</th>
+          <th style="width: 15%;">Quantity</th>
+          <th style="width: 15%;">Total</th>
+          <th style="width: 10%;">Action</th>
+        </tr>
+      </thead>
+      <tbody id="cartBody">
+        <!-- Cart items will be inserted here -->
+      </tbody>
+    </table>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <div class="summary-section">
+        <div class="summary-row">
+          <span>Subtotal (Selected):</span>
+          <span id="selectedSubtotal">₱0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span id="selectedShipping">₱0</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (12%):</span>
+          <span id="selectedTax">₱0</span>
+        </div>
+        <div class="summary-row total">
+          <span>TOTAL:</span>
+          <span id="selectedTotal">₱0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Actions -->
+    <div class="cart-actions">
+      <a href="PcGalery.html" class="btn-secondary">Continue Shopping</a>
+      <button class="btn-primary" onclick="proceedToCheckout()" id="checkoutBtn" disabled>
+        Proceed to Checkout
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>About Us</h3>
+        <p>BuildTech is your one-stop shop for all your PC building needs. We provide high-quality components and expert advice to help you build your dream PC.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@buildtech.com</p>
+        <p>Phone: +63 912 345 6789</p>
+        <p>Address: 123 Tech Street, Manila, Philippines</p>
+      </div>
+      <div class="footer-social">
+        <h3>Follow Us</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 BuildTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="function.js"></script>
+  <script>
+    let selectedItems = new Set();
+
+    // ===== GENERIC POPUP FUNCTION =====
+    function showPopup(icon, title, message, buttons) {
+      document.getElementById('popupIcon').textContent = icon;
+      document.getElementById('popupTitle').textContent = title;
+      document.getElementById('popupMessage').textContent = message;
+      
+      const popupActions = document.getElementById('popupActions');
+      popupActions.innerHTML = '';
+      
+      buttons.forEach(btn => {
+        const button = document.createElement('button');
+        button.className = `popup-btn ${btn.type === 'primary' ? 'popup-btn-primary' : 'popup-btn-secondary'}`;
+        button.textContent = btn.text;
+        button.onclick = btn.action;
+        popupActions.appendChild(button);
+      });
+
+      document.getElementById('genericPopup').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePopup() {
+      document.getElementById('genericPopup').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // ===== POPUP FUNCTIONS =====
+    function showLoginPopup() {
+      showPopup(
+        '🔐',
+        'Login Required',
+        'Please login to access your cart',
+        [
+          { text: 'Cancel', type: 'secondary', action: closePopup },
+          { text: 'Login', type: 'primary', action: () => window.location.href = 'Login.html' }
+        ]
+      );
+    }
+
+    function showIncompleteProfilePopup() {
+    showPopup(
+      '',
+      'Complete Your Profile',
+      'Please fill up your profile information before checkout',
+      [
+        { text: 'OK', type: 'primary', action: () => window.location.href = 'Profile.html' }
+      ]
+    );
+  }
+
+    // ===== CHECK CART ACCESS =====
+    function checkCartAccess() {
+      const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+      
+      if (!isLoggedIn) {
+        showLoginPopup();
+        return false;
+      }
+      return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!checkCartAccess()) return;
+      loadCartItems();
+    });
+
+    // ===== LOAD CART ITEMS =====
+    function loadCartItems() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const cartKey = `cart-${currentUser.id}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      const cartBody = document.getElementById('cartBody');
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = '<tr><td colspan="6"><p style="text-align: center; padding: 40px;">Your cart is empty. <a href="PcGalery.html">Continue Shopping</a></p></td></tr>';
+        document.getElementById('checkoutBtn').disabled = true;
+        return;
+      }
+
+      let html = '';
+      cart.forEach((item, index) => {
+        const priceNum = parseInt(item.price.toString().replace(/[^0-9]/g, ''));
+        const itemTotal = priceNum * item.qty;
+
+        html += `
+          <tr class="cart-item" id="item-${index}">
+            <td>
+              <input type="checkbox" class="item-checkbox" data-index="${index}" onchange="updateSelectedItems()">
+            </td>
+            <td>
+              <div class="product-info">
+                <img src="${item.img}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px; margin-right: 15px;">
+                <div>
+                  <strong>${item.name}</strong>
+                  <p style="font-size: 12px; color: #666; margin: 5px 0;">${item.desc || ''}</p>
+                </div>
+              </div>
+            </td>
+            <td>₱${priceNum.toLocaleString()}</td>
+            <td>
+              <input type="number" value="${item.qty}" min="1" class="qty-input" data-index="${index}" onchange="updateQty(${index}, this.value)">
+            </td>
+            <td>₱${itemTotal.toLocaleString()}</td>
+            <td>
+              <button class="btn-delete" onclick="removeItem(${index})">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      cartBody.innerHTML = html;
+      updateSelectedItems();
+    }
+
+    function toggleSelectAll() {
+      const checkboxes = document.querySelectorAll('.item-checkbox');
+      const selectAll = document.getElementById('selectAllCheckbox').checked;
+
+      checkboxes.forEach(checkbox => {
+        checkbox.checked = selectAll;
+      });
+
+      updateSelectedItems();
+    }
+
+    function updateSelectedItems() {
+      selectedItems.clear();
+      const checkboxes = document.querySelectorAll('.item-checkbox:checked');
+      
+      checkboxes.forEach(checkbox => {
+        selectedItems.add(parseInt(checkbox.dataset.index));
+      });
+
+      updateSummary();
+      updateSelectAllCheckbox();
+      
+      const countSpan = document.getElementById('selectedCount');
+      countSpan.textContent = `${selectedItems.size} item${selectedItems.size !== 1 ? 's' : ''} selected`;
+
+      document.getElementById('checkoutBtn').disabled = selectedItems.size === 0;
+    }
+
+    function updateSelectAllCheckbox() {
+      const checkboxes = document.querySelectorAll('.item-checkbox');
+      const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+      const checkedCount = document.querySelectorAll('.item-checkbox:checked').length;
+
+      selectAllCheckbox.checked = checkedCount === checkboxes.length && checkboxes.length > 0;
+    }
+
+    function updateSummary() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const cartKey = `cart-${currentUser.id}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      let subtotal = 0;
+
+      selectedItems.forEach(index => {
+        if (cart[index]) {
+          const priceNum = parseInt(cart[index].price.toString().replace(/[^0-9]/g, ''));
+          subtotal += priceNum * cart[index].qty;
+        }
+      });
+
+      const shipping = selectedItems.size > 0 ? 100 : 0;
+      const tax = Math.round(subtotal * 0.12);
+      const total = subtotal + shipping + tax;
+
+      document.getElementById('selectedSubtotal').textContent = `₱${subtotal.toLocaleString()}`;
+      document.getElementById('selectedShipping').textContent = `₱${shipping}`;
+      document.getElementById('selectedTax').textContent = `₱${tax}`;
+      document.getElementById('selectedTotal').textContent = `₱${total.toLocaleString()}`;
+    }
+
+    function updateQty(index, newQty) {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const cartKey = `cart-${currentUser.id}`;
+      let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      cart[index].qty = parseInt(newQty) || 1;
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      loadCartItems();
+    }
+
+    function removeItem(index) {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const cartKey = `cart-${currentUser.id}`;
+      let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      cart.splice(index, 1);
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      selectedItems.delete(index);
+      loadCartItems();
+    }
+
+    // ===== PROCEED TO CHECKOUT WITH PROFILE VALIDATION =====
+    function proceedToCheckout() {
+      if (!checkCartAccess()) return;
+
+      if (selectedItems.size === 0) {
+        showPopup('⚠️', 'No Items Selected', 'Please select items to checkout', [
+          { text: 'OK', type: 'primary', action: closePopup }
+        ]);
+        return;
+      }
+
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const profileKey = `userProfile-${currentUser.id}`;
+      const profileData = JSON.parse(localStorage.getItem(profileKey)) || {};
+
+      // Check for missing fields
+      const missingFields = [
+        { name: 'fullName', label: 'Full Name' },
+        { name: 'email', label: 'Email' },
+        { name: 'phone', label: 'Phone' },
+        { name: 'street', label: 'Street Address' },
+        { name: 'city', label: 'City' },
+        { name: 'province', label: 'Province' },
+        { name: 'zip', label: 'ZIP Code' }
+      ];
+
+      const incomplete = missingFields.filter(field => !profileData[field.name]);
+
+      if (incomplete.length > 0) {
+        showIncompleteProfilePopup();
+        return;
+      }
+
+      // If profile is complete, proceed to checkout
+      const cartKey = `cart-${currentUser.id}`;
+      const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+      const selectedCart = Array.from(selectedItems).map(index => cart[index]);
+
+      sessionStorage.setItem('selectedCart', JSON.stringify(selectedCart));
+      sessionStorage.setItem('userProfile', JSON.stringify(profileData));
+      sessionStorage.setItem('currentUserId', currentUser.id);
+
+      window.location.href = 'Checkout.html';
+    }
+
+    // Close popup when clicking outside
+    document.getElementById('genericPopup').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePopup();
+      }
+    });
+
+    // Close popup with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closePopup();
+      }
+    });
+  </script>
+</body>
+</html>

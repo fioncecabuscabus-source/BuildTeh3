@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - BuildTech</title>
+    <!-- FAVICON - ADD THIS LINE -->
+  <link rel="icon" type="image/png" href="Logo/Buildtech2.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    
+    footer.footer {
+      margin-top: 0 !important;
+    }
+
+    /* Order Card Styling */
+    .order-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+      background: #f8f9fa;
+      transition: all 0.3s ease;
+    }
+
+    .order-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .order-header h3 {
+      margin: 0;
+      color: #333;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .order-date {
+      margin: 5px 0 0;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .order-status {
+      padding: 6px 12px;
+      background: #e3f2fd;
+      color: #1976d2;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .order-status.pending_payment {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .order-status.pending_verification {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .order-status.confirmed {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .order-status.shipped {
+      background: #cfe2ff;
+      color: #084298;
+    }
+
+    .order-status.completed {
+      background: #e2e3e5;
+      color: #383d41;
+    }
+
+    .order-status.cancelled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .order-items {
+      margin-bottom: 15px;
+    }
+
+    .order-items ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #666;
+      font-size: 13px;
+      list-style: none;
+    }
+
+    .order-items li {
+      margin-bottom: 5px;
+    }
+
+    .order-footer {
+      display: flex;
+      justify-content: space-between;
+      color: #666;
+      font-size: 12px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .order-footer span {
+      flex: 1;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-order-action {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-cancel-order {
+      background: #dc3545;
+      color: white;
+      border: 1px solid #dc3545;
+    }
+
+    .btn-cancel-order:hover {
+      background: #c82333;
+      border-color: #c82333;
+      transform: translateY(-1px);
+    }
+
+    .btn-cancel-order:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-view-details {
+      background: #34495e;
+      color: white;
+      border: 1px solid #34495e;
+    }
+
+    .btn-view-details:hover {
+      background: #2c3e50;
+      border-color: #2c3e50;
+      transform: translateY(-1px);
+    }
+
+    .status-badge-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Confirmation Popup Styles */
+    @keyframes popupSlideIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .confirmation-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .confirmation-popup {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      animation: popupSlideIn 0.3s ease-out;
+    }
+
+    .confirmation-icon {
+      font-size: 48px;
+      color: #dc3545;
+      margin-bottom: 15px;
+    }
+
+    .confirmation-title {
+      margin: 0 0 10px 0;
+      color: #2c3e50;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .confirmation-message {
+      margin: 0 0 15px 0;
+      color: #7f8c8d;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .confirmation-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .btn-keep {
+      padding: 10px 24px;
+      background: #6c757d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-keep:hover {
+      background: #5a6268;
+      transform: translateY(-1px);
+    }
+
+    .btn-keep:active {
+      transform: translateY(0);
+    }
+
+    .btn-confirm-cancel {
+      padding: 10px 24px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-confirm-cancel:hover {
+      background: #c82333;
+      transform: translateY(-1px);
+    }
+
+    .btn-confirm-cancel:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar - UNCHANGED -->
+  <div class="logo-container">
+    <a href="Home.html">
+      <img src="Logo/Buildtech2.png" alt="Website Logo" class="logo">
+    </a>
+    <div class="logo-text">
+      <div class="logo-title">BUILDTECH</div>
+      <div class="logo-subtitle">Build your own PC</div>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." class="search-bar">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <div class="profile-icon" id="profile-icon" title="Login">
+      <img src="Logo/profile.png" alt="No Profile">
+    </div>
+
+    <a href="Cart.html">
+      <div class="cart">🛒</div>
+    </a>
+    <a href="" style="color: white; text-decoration: none; padding: 10px 15px; background: rgba(0,123,255,0.2); border-radius: 4px; margin: 0 10px;">
+      <i class="fas fa-comments"></i> Chat Us
+    </a>
+  </div>
+
+  <!-- Navigation - UNCHANGED -->
+  <div class="nav-menu">
+    <a href="PcBuilder.html">PC Builder</a>
+    <a href="PcGalery.html">PC Gallery</a>
+    <a href="powerBuild.html">Power Build</a>
+    <a href="laptop.html">Laptops</a>
+    <a href="PcParts.html">PC Parts</a>
+  </div>
+
+  <!-- Profile Section - NEW 50/50 DESIGN -->
+  <section class="profile-main">
+    <!-- Left Side - Dark Gray Welcome Section -->
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <img src="Logo/Buildtech2.png" alt="BuildTech Logo" class="welcome-logo">
+        <div class="welcome-title">Welcome Back!</div>
+        <div class="welcome-subtitle">Manage your profile and orders</div>
+        <img src="ADS/zani1.png" alt="Profile Avatar" class="zani-logo">
+      </div>
+    </div>
+
+    <!-- Right Side - Light Gray Profile Section -->
+    <div class="profile-right">
+      <div class="profile-container">
+        <div class="profile-box">
+          <div class="profile-header">
+            <div class="header-content">
+              <h1>My Profile</h1>
+              <p>Manage your information</p>
+            </div>
+            <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+          </div>
+
+          <!-- Tabs -->
+          <div class="profile-tabs">
+            <button class="profile-tab active" onclick="switchProfileTab(event, 'personal')">Personal</button>
+            <button class="profile-tab" onclick="switchProfileTab(event, 'address')">Address</button>
+            <button class="profile-tab" onclick="switchProfileTab(event, 'orders')">Orders</button>
+          </div>
+
+          <!-- Personal Information Tab -->
+          <div id="personal-tab" class="profile-tab-content active">
+            <div class="form-card">
+              <form id="personalForm">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="fullName" placeholder="Juan Dela Cruz" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Email Address *</label>
+                  <input type="email" id="email" placeholder="juan@example.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Phone Number *</label>
+                  <input type="tel" id="phone" placeholder="09XXXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Birthday</label>
+                  <input type="date" id="birthday">
+                </div>
+
+                <div class="form-group">
+                  <label>Gender</label>
+                  <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="savePersonalInfo()">Save Personal Information</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Delivery Address Tab -->
+          <div id="address-tab" class="profile-tab-content">
+            <div class="form-card">
+              <form id="addressForm">
+                <!-- Row 1: Street Address & Unit -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Street Address *</label>
+                    <input type="text" id="street" placeholder="123 Main Street" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Unit/Building/Apartment</label>
+                    <input type="text" id="unit" placeholder="Apt 201, Building A">
+                  </div>
+                </div>
+
+                <!-- Row 2: City & Province -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="city" placeholder="Manila" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Province *</label>
+                    <input type="text" id="province" placeholder="Metro Manila" required>
+                  </div>
+                </div>
+
+                <!-- Row 3: ZIP Code (Solo) -->
+                <div class="form-row form-row-solo">
+                  <div class="form-group">
+                    <label>ZIP Code *</label>
+                    <input type="text" id="zip" placeholder="1000" required>
+                  </div>
+                </div>
+
+                <!-- Row 4: Delivery Instructions (Solo Full Width) -->
+                <div class="form-group">
+                  <label>Delivery Instructions</label>
+                  <textarea id="instructions" placeholder="Leave at front door, Call before delivery, etc."></textarea>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="saveAddressInfo()">Save Address Information</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Orders Tab -->
+          <div id="orders-tab" class="profile-tab-content">
+            <div class="form-card">
+              <div id="ordersContainer">
+                <p>Loading orders...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>About Us</h3>
+        <p>BuildTech is your one-stop shop for all your PC building needs. We provide high-quality components and expert advice to help you build your dream PC.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@buildtech.com</p>
+        <p>Phone: +63 912 345 6789</p>
+        <p>Address: 123 Tech Street, Manila, Philippines</p>
+      </div>
+      <div class="footer-social">
+        <h3>Follow Us</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 BuildTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="function.js"></script>
+  <script>
+    function checkProfileAccess() {
+      const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+      
+      if (!isLoggedIn) {
+        console.log('Profile access denied - not logged in');
+        showPopupMessage('⚠️ You must login to access your profile!', 'warning');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1500);
+        return false;
+      }
+      return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!checkProfileAccess()) return;
+      loadProfileData();
+      loadMyOrders();
+    });
+
+    function switchProfileTab(event, tabName) {
+      event.preventDefault();
+      const tabs = document.querySelectorAll('.profile-tab-content');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.profile-tab');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabName + '-tab').classList.add('active');
+      event.target.classList.add('active');
+      console.log('Switched to tab:', tabName);
+    }
+
+    function loadProfileData() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (!currentUser) return;
+      
+      const profileKey = `userProfile-${currentUser.id}`;
+      const profileData = JSON.parse(localStorage.getItem(profileKey)) || {};
+
+      document.getElementById('fullName').value = profileData.fullName || '';
+      document.getElementById('email').value = profileData.email || currentUser.email;
+      document.getElementById('phone').value = profileData.phone || '';
+      document.getElementById('birthday').value = profileData.birthday || '';
+      document.getElementById('gender').value = profileData.gender || '';
+
+      document.getElementById('street').value = profileData.street || '';
+      document.getElementById('unit').value = profileData.unit || '';
+      document.getElementById('city').value = profileData.city || '';
+      document.getElementById('province').value = profileData.province || '';
+      document.getElementById('zip').value = profileData.zip || '';
+      document.getElementById('instructions').value = profileData.instructions || '';
+
+      console.log('Profile data loaded');
+    }
+
+    function savePersonalInfo() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const profileKey = `userProfile-${currentUser.id}`;
+      const profileData = JSON.parse(localStorage.getItem(profileKey)) || {};
+
+      profileData.fullName = document.getElementById('fullName').value;
+      profileData.email = document.getElementById('email').value;
+      profileData.phone = document.getElementById('phone').value;
+      profileData.birthday = document.getElementById('birthday').value;
+      profileData.gender = document.getElementById('gender').value;
+
+      if (!profileData.fullName || !profileData.email || !profileData.phone) {
+        console.warn('Missing required fields');
+        showPopupMessage('❌ Please fill in all required fields', 'error');
+        return;
+      }
+
+      localStorage.setItem(profileKey, JSON.stringify(profileData));
+      console.log('Personal info saved:', profileData);
+      showPopupMessage('✅ Personal information saved successfully!', 'success');
+    }
+
+    function saveAddressInfo() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const profileKey = `userProfile-${currentUser.id}`;
+      const profileData = JSON.parse(localStorage.getItem(profileKey)) || {};
+
+      profileData.street = document.getElementById('street').value;
+      profileData.unit = document.getElementById('unit').value;
+      profileData.city = document.getElementById('city').value;
+      profileData.province = document.getElementById('province').value;
+      profileData.zip = document.getElementById('zip').value;
+      profileData.instructions = document.getElementById('instructions').value;
+
+      if (!profileData.street || !profileData.city || !profileData.province || !profileData.zip) {
+        console.warn('Missing required address fields');
+        showPopupMessage('❌ Please fill in all required fields', 'error');
+        return;
+      }
+
+      localStorage.setItem(profileKey, JSON.stringify(profileData));
+      console.log('Address info saved:', profileData);
+      showPopupMessage('✅ Address information saved successfully!', 'success');
+    }
+
+    function loadMyOrders() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (!currentUser) return;
+      
+      const ordersKey = `orders-${currentUser.id}`;
+      const allOrders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      const ordersContainer = document.getElementById('ordersContainer');
+
+     if (allOrders.length === 0) {
+        ordersContainer.innerHTML = `
+          <div class="empty-orders-state">
+            <h3 class="empty-title">No Orders Yet</h3>
+            <p class="empty-message">You haven't placed any orders yet.</p>
+          </div>
+        `;
+        console.log('No orders found');
+        return;
+      }
+
+      let ordersHTML = '<div class="orders-list">';
+
+      allOrders.forEach(order => {
+        let itemsHTML = '';
+        order.cart.forEach(item => {
+          itemsHTML += `<li>• ${item.name} (Qty: ${item.qty})</li>`;
+        });
+
+        // Determine if cancel button should show
+        const canCancel = order.status === 'pending_payment' || order.status === 'pending_verification';
+        const statusLabel = {
+          'pending_payment': '⏳ Waiting for Payment Confirmation',
+          'pending_verification': '⏳ Waiting for Admin Confirmation',
+          'confirmed': '✅ Order Confirmed',
+          'shipped': '🚚 Order Shipped',
+          'completed': '✔️ Order Completed',
+          'cancelled': '✖️ Order Cancelled',
+          'rejected': '❌ Payment Rejected'
+        };
+
+        ordersHTML += `
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <h3>${order.orderNumber}</h3>
+                <p class="order-date">${new Date(order.orderDate).toLocaleDateString()}</p>
+              </div>
+              <div class="status-badge-wrapper">
+                <span class="order-status ${order.status}">${statusLabel[order.status] || order.status.replace(/_/g, ' ')}</span>
+              </div>
+            </div>
+            <div class="order-items">
+              <ul>${itemsHTML}</ul>
+            </div>
+            <div class="order-footer">
+              <span><strong>Payment:</strong> ${order.paymentDetails.method}</span>
+              <span><strong>Delivery:</strong> ${order.address.city}, ${order.address.province}</span>
+            </div>
+            <div class="order-actions">
+              <button class="btn-order-action btn-view-details">
+                <i class="fas fa-eye"></i> View Details
+              </button>
+              ${canCancel ? `
+                <button class="btn-order-action btn-cancel-order" onclick="cancelOrder('${order.orderNumber}')">
+                  <i class="fas fa-times"></i> Cancel Order
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      });
+
+      ordersHTML += '</div>';
+      ordersContainer.innerHTML = ordersHTML;
+      console.log('Orders loaded:', allOrders.length);
+    }
+
+    // ===== CANCEL ORDER FUNCTION WITH POPUP CONFIRMATION =====
+    function cancelOrder(orderId) {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (!currentUser) return;
+
+      const ordersKey = `orders-${currentUser.id}`;
+      let allOrders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      
+      const orderIndex = allOrders.findIndex(o => o.orderNumber === orderId);
+      if (orderIndex === -1) return;
+
+      const order = allOrders[orderIndex];
+
+      // Can only cancel if status is pending_payment or pending_verification
+      if (order.status !== 'pending_payment' && order.status !== 'pending_verification') {
+        showPopupMessage('❌ Cannot cancel this order. It has already been confirmed.', 'error');
+        return;
+      }
+
+      // Show custom confirmation popup
+      showCancelConfirmationPopup(orderId, function(confirmed) {
+        if (confirmed) {
+          order.status = 'cancelled';
+          order.cancelledAt = new Date().toISOString();
+          order.cancelledBy = 'customer';
+          
+          allOrders[orderIndex] = order;
+          localStorage.setItem(ordersKey, JSON.stringify(allOrders));
+          
+          console.log('Order cancelled:', orderId);
+          showPopupMessage('✅ Order cancelled successfully!', 'success');
+          
+          // Reload orders after 1.5 seconds
+          setTimeout(() => {
+            loadMyOrders();
+          }, 1500);
+        }
+      });
+    }
+
+    // ===== CUSTOM CONFIRMATION POPUP =====
+    function showCancelConfirmationPopup(orderId, callback) {
+      // Create overlay
+      const overlay = document.createElement('div');
+      overlay.className = 'confirmation-overlay';
+
+      // Create popup
+      const popup = document.createElement('div');
+      popup.className = 'confirmation-popup';
+
+      popup.innerHTML = `
+        <div class="confirmation-icon">
+          <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <h3 class="confirmation-title">Cancel Order?</h3>
+        <p class="confirmation-message">
+          Are you sure you want to cancel order <strong>${orderId}</strong>?<br>
+          This action cannot be undone.
+        </p>
+        <div class="confirmation-buttons">
+          <button class="btn-keep" id="keepBtn">
+            Keep Order
+          </button>
+          <button class="btn-confirm-cancel" id="confirmBtn">
+            Yes, Cancel Order
+          </button>
+        </div>
+      `;
+
+      overlay.appendChild(popup);
+      document.body.appendChild(overlay);
+
+      // Button handlers
+      document.getElementById('keepBtn').addEventListener('click', function() {
+        overlay.remove();
+        callback(false);
+      });
+
+      document.getElementById('confirmBtn').addEventListener('click', function() {
+        overlay.remove();
+        callback(true);
+      });
+
+      // Close on overlay click
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+          overlay.remove();
+          callback(false);
+        }
+      });
+
+      // Close on Escape key
+      const escapeHandler = function(e) {
+        if (e.key === 'Escape') {
+          overlay.remove();
+          document.removeEventListener('keydown', escapeHandler);
+          callback(false);
+        }
+      };
+      document.addEventListener('keydown', escapeHandler);
+    }
+  </script>
+</body>
+</html>

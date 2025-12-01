@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildTech</title>
+  
+  <!-- FAVICON - ADD THIS LINE -->
+  <link rel="icon" type="image/png" href="Logo/Buildtech2.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="logo-container">
+    <a href="Home.html">
+      <img src="Logo/Buildtech2.png" alt="Website Logo" class="logo">
+    </a>
+    <div class="logo-text">
+      <div class="logo-title">BUILDTECH</div>
+      <div class="logo-subtitle">Build your own PC</div>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." class="search-bar">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <div class="profile-icon" id="profile-icon" title="Login">
+      <img src="Logo/profile.png" alt="No Profile">
+    </div>
+
+    <a href="Cart.html">
+      <div class="cart">🛒</div>
+    </a>
+
+    <a href="#" style="color: white; text-decoration: none; padding: 10px 15px; background: rgba(0,123,255,0.2); border-radius: 4px; margin: 0 10px;">
+      <i class="fas fa-comments"></i> Chat Us
+    </a>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-menu">
+    <a href="PcBuilder.html">PC Builder</a>
+    <a href="PcGalery.html">PC Gallery</a>
+    <a href="powerBuild.html">Power Build</a>
+    <a href="laptop.html">Laptops</a>
+    <a href="PcParts.html">PC Parts</a>
+  </div>
+
+  <!-- Brands Section -->
+  <div class="brands">
+    <a href="AsusBrand.html"><div class="brand-box"><img src="brandlogo/asus.webp" alt="ASUS"></div></a>
+    <a href="gigabyte.html"><div class="brand-box"><img src="brandlogo/gigabyte.webp" alt="Gigabyte"></div></a>
+    <a href="msi.html"><div class="brand-box"><img src="brandlogo/msi.jpg" alt="MSI"></div></a>
+    <a href="amd.html"><div class="brand-box"><img src="brandlogo/amd.jpg" alt="AMD"></div></a>
+    <a href="nvidia.html"><div class="brand-box"><img src="brandlogo/nvidia.jpg" alt="NVIDIA"></div></a>
+  </div>
+
+  <!-- AMD Products Section -->
+  <div class="pc-gallery-container">
+    <!-- Sidebar Filters -->
+    <aside class="pc-sidebar">
+      <h2>Filters</h2>
+      <div class="filter-group">
+        <h3>Sort By Price</h3>
+        <select id="amdSort">
+          <option value="">Default</option>
+          <option value="high">High to Low</option>
+          <option value="low">Low to High</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <h3>Price Range</h3>
+        <div class="price-inputs">
+          <input type="number" id="amdMinPrice" placeholder="Min" min="0">
+          <span>-</span>
+          <input type="number" id="amdMaxPrice" placeholder="Max" min="0">
+        </div>
+      </div>
+      <div class="filter-group">
+        <h3>Product Type</h3>
+        <div class="checkbox-group">
+          <label><input type="checkbox" class="amd-type" value="CPU"> CPU</label>
+          <label><input type="checkbox" class="amd-type" value="GPU"> GPU</label>
+        </div>
+      </div>
+      <div class="filter-buttons">
+        <button class="btn-apply" id="amdApplyFilters">Apply</button>
+        <button class="btn-reset" id="amdResetFilters">Reset</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="pc-main-content">
+      <div class="products-header">
+        <h1>AMD Products</h1>
+        <p class="products-count"><span id="amdProductCount">4</span> products available</p>
+      </div>
+      <div class="products-grid" id="amdProductsGrid"></div>
+    </main>
+  </div>
+
+  <!-- Product Popup -->
+  <div id="productPopup" class="product-popup-overlay">
+    <div class="product-popup">
+      <button class="close-btn" onclick="closeProductPopup()">&times;</button>
+      <img id="popupImg" src="" alt="Product" class="popup-img">
+      <h3 id="popupName"></h3>
+      <p id="popupPrice"></p>
+      <p id="popupDesc"></p>
+      <button class="btn-blue" onclick="addToCartFromPopup()">Add to Cart</button>
+    </div>
+  </div>
+  <!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>About Us</h3>
+      <p>BuildTech is your one-stop shop for all your PC building needs. We provide high-quality components and expert advice to help you build your dream PC.</p>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>Email: support@buildtech.com</p>
+      <p>Phone: +63 912 345 6789</p>
+      <p>Address: 123 Tech Street, Manila, Philippines</p>
+    </div>
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 BuildTech. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script src="function.js"></script>
+</body>
+</html>

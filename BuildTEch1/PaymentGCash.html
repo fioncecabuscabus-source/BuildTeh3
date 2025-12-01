@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCash Payment - BuildTech</title>
+    <!-- FAVICON - ADD THIS LINE -->
+  <link rel="icon" type="image/png" href="Logo/Buildtech2.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* PAYMENT SPLIT SCREEN LAYOUT */
+    .payment-split-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 160px);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* LEFT SIDE - DARK WITH IMAGE */
+    .payment-welcome-section {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      color: white;
+      text-align: center;
+    }
+
+    .payment-welcome-content {
+      max-width: 400px;
+    }
+
+    .payment-zani-img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 40px;
+    }
+
+    .payment-welcome-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .payment-welcome-subtitle {
+      font-size: 16px;
+      margin-bottom: 20px;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* RIGHT SIDE - PAYMENT FORM */
+    .payment-form-section {
+      background: linear-gradient(135deg, #f5f6fa 0%, #e9ecef 100%);
+      overflow-y: auto;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .payment-form-container {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .payment-form-box {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .payment-form-header {
+      margin-bottom: 30px;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 20px;
+    }
+
+    .payment-form-header h2 {
+      margin: 0 0 10px 0;
+      color: #2c3e50;
+      font-size: 26px;
+    }
+
+    .payment-form-header p {
+      margin: 0;
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+
+    .payment-info-highlight {
+      background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      border-left: 4px solid #007bff;
+    }
+
+    .payment-amount {
+      font-size: 32px;
+      font-weight: 700;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+
+    .payment-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .payment-detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .payment-detail-label {
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 13px;
+    }
+
+    .payment-detail-value {
+      color: #007bff;
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .payment-form-group {
+      margin-bottom: 20px;
+    }
+
+    .payment-form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .payment-form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #ecf0f1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #f8f9fa;
+      transition: all 0.3s;
+    }
+
+    .payment-form-group input:focus {
+      outline: none;
+      border-color: #34495e;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(52, 73, 94, 0.08);
+    }
+
+    .payment-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 0;
+      padding: 15px;
+      background: #fff3cd;
+      border-radius: 8px;
+      border-left: 4px solid #ffc107;
+    }
+
+    .payment-checkbox input {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .payment-checkbox label {
+      cursor: pointer;
+      color: #856404;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .payment-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .payment-btn {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .payment-btn-primary {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    }
+
+    .payment-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    }
+
+    .payment-btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .payment-btn-secondary:hover {
+      background: #5a6268;
+    }
+
+    footer.footer {
+    margin-top: 0 !important;
+    }
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .payment-split-main {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-welcome-section {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="logo-container">
+    <a href="Home.html">
+      <img src="Logo/Buildtech2.png" alt="Website Logo" class="logo">
+    </a>
+    <div class="logo-text">
+      <div class="logo-title">BUILDTECH</div>
+      <div class="logo-subtitle">Build your own PC</div>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." class="search-bar">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <div class="profile-icon" id="profile-icon" title="Login">
+      <img src="Logo/profile.png" alt="No Profile">
+    </div>
+
+    <a href="Cart.html">
+      <div class="cart">🛒</div>
+    </a>
+    <a href="#" style="color: white; text-decoration: none; padding: 10px 15px; background: rgba(0,123,255,0.2); border-radius: 4px; margin: 0 10px;">
+      <i class="fas fa-comments"></i> Chat Us
+    </a>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-menu">
+    <a href="PcBuilder.html">PC Builder</a>
+    <a href="PcGalery.html">PC Gallery</a>
+    <a href="powerBuild.html">Power Build</a>
+    <a href="laptop.html">Laptops</a>
+    <a href="PcParts.html">PC Parts</a>
+  </div>
+
+  <!-- SPLIT SCREEN PAYMENT -->
+  <div class="payment-split-main">
+    <!-- LEFT SIDE - WELCOME WITH IMAGE -->
+    <div class="payment-welcome-section">
+      <div class="payment-welcome-content">
+        <img src="ADS/changli.png" alt="Zani" class="payment-zani-img">
+        <h1 class="payment-welcome-title">GCash Payment</h1>
+        <p class="payment-welcome-subtitle">Secure and convenient mobile payment</p>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE - PAYMENT FORM -->
+    <div class="payment-form-section">
+      <div class="payment-form-container">
+        <div class="payment-form-box">
+          <div class="payment-form-header">
+            <h2>Complete Your Payment</h2>
+            <p>Follow the instructions to finish your order</p>
+          </div>
+
+          <div class="payment-info-highlight">
+            <div class="payment-amount" id="totalAmount">₱0</div>
+            <div class="payment-details">
+              <div class="payment-detail-row">
+                <span class="payment-detail-label">GCash Number:</span>
+                <span class="payment-detail-value">0917-123-4567</span>
+              </div>
+              <div class="payment-detail-row">
+                <span class="payment-detail-label">Account Name:</span>
+                <span class="payment-detail-value">BuildTech Store</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Find this section and replace it: -->
+
+          <form id="gcashForm">
+            <div class="payment-form-group">
+              <label>GCash Reference Number *</label>
+              <input 
+                type="text" 
+                id="gcashReference" 
+                placeholder="Enter 13-digit reference"
+                inputmode="numeric"
+                maxlength="13"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                required
+              >
+            </div>
+
+            <div class="payment-form-group">
+              <label>Your GCash Number *</label>
+              <input 
+                type="tel" 
+                id="gcashSender" 
+                placeholder="09XX-XXX-XXXX"
+                inputmode="numeric"
+                maxlength="11"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                required
+              >
+            </div>
+
+            <div class="payment-checkbox">
+              <input type="checkbox" id="confirmGCash" required>
+              <label for="confirmGCash">I confirm that I have sent the payment via GCash</label>
+            </div>
+
+            <div class="payment-actions">
+              <button type="button" class="payment-btn payment-btn-secondary" onclick="goBackCheckout()">
+                Back
+              </button>
+              <button type="button" class="payment-btn payment-btn-primary" onclick="completeGCashPayment()">
+                Confirm Payment
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>About Us</h3>
+        <p>BuildTech is your one-stop shop for all your PC building needs.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@buildtech.com</p>
+        <p>Phone: +63 912 345 6789</p>
+      </div>
+      <div class="footer-social">
+        <h3>Follow Us</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 BuildTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="function.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load total amount
+      const checkoutData = JSON.parse(sessionStorage.getItem('checkoutData'));
+      if (checkoutData) {
+        const cart = checkoutData.cart;
+        let subtotal = 0;
+        
+        cart.forEach(item => {
+          const priceNum = parseInt(item.price.toString().replace(/[^0-9]/g, ''));
+          subtotal += priceNum * item.qty;
+        });
+        
+        const shipping = 100;
+        const tax = Math.round(subtotal * 0.12);
+        const total = subtotal + shipping + tax;
+        
+        document.getElementById('totalAmount').textContent = `₱${total.toLocaleString()}`;
+      }
+    });
+
+    function goBackCheckout() {
+      window.location.href = 'Checkout.html';
+    }
+  </script>
+</body>
+</html>

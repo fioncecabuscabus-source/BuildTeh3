@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - BuildTech</title>
+    <!-- FAVICON - ADD THIS LINE -->
+  <link rel="icon" type="image/png" href="Logo/Buildtech2.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* PROFESSIONAL POPUP OVERLAY */
+    .payment-popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .payment-popup-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* POPUP BOX */
+    .payment-popup-box {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      border-radius: 12px;
+      padding: 30px;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.3s ease;
+      text-align: center;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* POPUP IMAGE */
+    .payment-popup-image-section {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .payment-popup-character-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    /* MESSAGE SECTION */
+    .payment-popup-content-section {
+      color: white;
+    }
+
+    .payment-popup-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .payment-popup-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      margin: 0 0 10px 0;
+    }
+
+    .payment-popup-message {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      margin: 0 0 25px 0;
+    }
+
+    /* POPUP BUTTONS */
+    .payment-popup-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .payment-popup-btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .payment-popup-btn-ok {
+      background: white;
+      color: #2c3e50;
+      min-width: 120px;
+    }
+
+    .payment-popup-btn-ok:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+    }
+
+    /* SUCCESS POPUP */
+    .payment-popup-success .payment-popup-icon {
+      color: #27ae60;
+    }
+
+    .payment-popup-success .payment-popup-title {
+      color: #27ae60;
+    }
+
+    /* ERROR POPUP */
+    .payment-popup-error .payment-popup-icon {
+      color: #e74c3c;
+    }
+
+    .payment-popup-error .payment-popup-title {
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAYMENT POPUP -->
+  <div class="payment-popup-overlay" id="paymentPopup">
+    <div class="payment-popup-box" id="paymentPopupBox">
+      <!-- Popup Image -->
+      <div class="payment-popup-image-section">
+        <img src="ADS/changli.png" alt="Character" class="payment-popup-character-img">
+      </div>
+
+      <!-- Message Content -->
+      <div class="payment-popup-content-section">
+        <div class="payment-popup-icon" id="paymentPopupIcon">⚠️</div>
+        <h2 class="payment-popup-title" id="paymentPopupTitle">Payment Method Required</h2>
+        <p class="payment-popup-message" id="paymentPopupMessage">
+          Please select a payment method to proceed
+        </p>
+
+        <div class="payment-popup-actions">
+          <button class="payment-popup-btn payment-popup-btn-ok" onclick="closePaymentPopup()">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="logo-container">
+    <a href="Home.html">
+    <img src="Logo/Buildtech2.png" alt="Website Logo" class="logo">
+</a>
+    <div class="logo-text">
+      <div class="logo-title">BUILDTECH</div>
+      <div class="logo-subtitle">Build your own PC</div>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." class="search-bar">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <!-- Profile Icon -->
+    <div class="profile-icon" id="profile-icon" title="Login">
+      <img src="Logo/profile.png" alt="No Profile">
+    </div>
+
+   <!--Cart-->
+    <a href="Cart.html"><div class="cart">🛒</div></a>
+
+    <a href="#" style="color: white; text-decoration: none; padding: 10px 15px; background: rgba(0,123,255,0.2); border-radius: 4px; margin: 0 10px;">
+      <i class="fas fa-comments"></i> Chat Us
+    </a>
+  </div>
+
+  <!-- Navigation -->
+<div class="nav-menu">
+    <a href="PcBuilder.html">PC Builder</a>
+    <a href="PcGalery.html">PC Gallery</a>
+    <a href="powerBuild.html">Power Build</a>
+    <a href="laptop.html">Laptops</a>
+    <a href="PcParts.html">PC Parts</a>
+</div>
+
+  <!-- Checkout Section -->
+  <section class="checkout-main">
+    <div id="checkoutContainer">
+      <p>Loading checkout...</p>
+    </div>
+  </section>
+  <!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>About Us</h3>
+      <p>BuildTech is your one-stop shop for all your PC building needs. We provide high-quality components and expert advice to help you build your dream PC.</p>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>Email: support@buildtech.com</p>
+      <p>Phone: +63 912 345 6789</p>
+      <p>Address: 123 Tech Street, Manila, Philippines</p>
+    </div>
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 BuildTech. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script src="function.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCheckoutWithProfile();
+    });
+
+    // Show payment popup
+    function showPaymentPopup(type = 'error', title = 'Payment Method Required', message = 'Please select a payment method to proceed') {
+      const popup = document.getElementById('paymentPopup');
+      const popupBox = document.getElementById('paymentPopupBox');
+      const icon = document.getElementById('paymentPopupIcon');
+      const titleEl = document.getElementById('paymentPopupTitle');
+      const messageEl = document.getElementById('paymentPopupMessage');
+
+      // Remove previous classes
+      popupBox.classList.remove('payment-popup-error', 'payment-popup-success');
+
+      // Set popup type
+      if (type === 'error') {
+        popupBox.classList.add('payment-popup-error');
+        icon.textContent = '⚠️';
+      } else if (type === 'success') {
+        popupBox.classList.add('payment-popup-success');
+        icon.textContent = '✓';
+      }
+
+      titleEl.textContent = title;
+      messageEl.textContent = message;
+      popup.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close payment popup
+    function closePaymentPopup() {
+      document.getElementById('paymentPopup').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function loadCheckoutWithProfile() {
+      const selectedCart = JSON.parse(sessionStorage.getItem('selectedCart')) || [];
+      const profileData = JSON.parse(sessionStorage.getItem('userProfile')) || {};
+
+      if (selectedCart.length === 0) {
+        window.location.href = 'Cart.html';
+        return;
+      }
+
+      let subtotal = 0;
+      let orderItems = '';
+
+      selectedCart.forEach((item, index) => {
+        const priceNum = parseInt(item.price.toString().replace(/[^0-9]/g, ''));
+        const itemTotal = priceNum * item.qty;
+        subtotal += itemTotal;
+
+        orderItems += `
+          <div class="order-item">
+            <img src="${item.img}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+            <div class="order-item-details">
+              <h4>${item.name}</h4>
+              <p style="font-size: 12px; color: #666;">${item.desc || ''}</p>
+              <p>Qty: <strong>${item.qty}</strong> × ₱${priceNum.toLocaleString()}</p>
+            </div>
+            <div class="order-item-total">
+              ₱${itemTotal.toLocaleString()}
+            </div>
+          </div>
+        `;
+      });
+
+      const shipping = 100;
+      const tax = Math.round(subtotal * 0.12);
+      const total = subtotal + shipping + tax;
+
+      const checkoutHTML = `
+        <div class="checkout-wrapper">
+          <!-- Left Side: Order Summary -->
+          <div class="checkout-section order-summary-section">
+            <h2>Order Summary</h2>
+            <div class="order-items-list">
+              ${orderItems}
+            </div>
+
+            <div class="order-calculation">
+              <div class="calc-row">
+                <span>Subtotal:</span>
+                <span>₱${subtotal.toLocaleString()}</span>
+              </div>
+              <div class="calc-row">
+                <span>Shipping:</span>
+                <span>₱${shipping}</span>
+              </div>
+              <div class="calc-row">
+                <span>Tax (12%):</span>
+                <span>₱${tax}</span>
+              </div>
+              <div class="calc-row total-row">
+                <span>TOTAL:</span>
+                <span id="totalAmount">₱${total.toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Checkout Form (Auto-filled from Profile) -->
+          <div class="checkout-section checkout-form-section">
+            <!-- Customer Information (Read-only) -->
+            <div class="form-group">
+              <h3>Customer Information</h3>
+              <div class="info-display">
+                <div class="info-row">
+                  <span class="label">Name:</span>
+                  <span>${profileData.fullName || '-'}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Email:</span>
+                  <span>${profileData.email || '-'}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Phone:</span>
+                  <span>${profileData.phone || '-'}</span>
+                </div>
+              </div>
+              <a href="Profile.html" class="btn-edit">Edit Profile</a>
+            </div>
+
+            <!-- Delivery Address (Read-only) -->
+            <div class="form-group">
+              <h3>Delivery Address</h3>
+              <div class="info-display">
+                <div class="info-row">
+                  <span>${profileData.street}</span>
+                </div>
+                ${profileData.unit ? `<div class="info-row"><span>${profileData.unit}</span></div>` : ''}
+                <div class="info-row">
+                  <span>${profileData.city}, ${profileData.province} ${profileData.zip}</span>
+                </div>
+                <div class="info-row">
+                  <span>${profileData.country}</span>
+                </div>
+                ${profileData.instructions ? `<div class="info-row"><span style="color: #666; font-size: 12px;">Instructions: ${profileData.instructions}</span></div>` : ''}
+              </div>
+              <a href="Profile.html" class="btn-edit">Edit Address</a>
+            </div>
+
+            <!-- Payment Method Selection -->
+            <div class="form-group">
+              <h3>Payment Method</h3>
+              <div class="payment-options">
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="gcash" required>
+                  <div class="payment-option-content">
+                    <span>💳 GCash</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="bank" required>
+                  <div class="payment-option-content">
+                    <span>🏦 Bank Transfer</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="cod" required>
+                  <div class="payment-option-content">
+                    <span>🚚 Cash on Delivery</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="checkout-actions">
+              <button class="btn-secondary" onclick="goBackToCart()">Back to Cart</button>
+              <button class="btn-primary" onclick="proceedToPaymentFromCheckout()">Proceed to Payment</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('checkoutContainer').innerHTML = checkoutHTML;
+    }
+
+    function goBackToCart() {
+      sessionStorage.removeItem('selectedCart');
+      window.location.href = 'Cart.html';
+    }
+
+    function proceedToPaymentFromCheckout() {
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+
+      if (!paymentMethod) {
+        showPaymentPopup(
+          'error',
+          '⚠️ Payment Method Required',
+          'Please select a payment method to proceed with your order'
+        );
+        return;
+      }
+
+      const profileData = JSON.parse(sessionStorage.getItem('userProfile'));
+      const selectedCart = JSON.parse(sessionStorage.getItem('selectedCart'));
+
+      const checkoutData = {
+        customer: {
+          name: profileData.fullName,
+          email: profileData.email,
+          phone: profileData.phone
+        },
+        address: {
+          street: profileData.street,
+          unit: profileData.unit,
+          city: profileData.city,
+          province: profileData.province,
+          zip: profileData.zip,
+          country: profileData.country,
+          instructions: profileData.instructions
+        },
+        paymentMethod: paymentMethod,
+        cart: selectedCart,
+        orderDate: new Date().toISOString(),
+        status: 'pending'
+      };
+
+      sessionStorage.setItem('checkoutData', JSON.stringify(checkoutData));
+
+      if (paymentMethod === 'gcash') {
+        window.location.href = 'PaymentGCash.html';
+      } else if (paymentMethod === 'bank') {
+        window.location.href = 'PaymentBank.html';
+      } else if (paymentMethod === 'cod') {
+        window.location.href = 'PaymentCOD.html';
+      }
+    }
+
+    // Close popup when clicking outside
+    document.getElementById('paymentPopup').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePaymentPopup();
+      }
+    });
+  </script>
+</body>
+</html>

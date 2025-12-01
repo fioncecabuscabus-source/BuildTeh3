@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - BuildTech</title>
+    <!-- FAVICON - ADD THIS LINE -->
+  <link rel="icon" type="image/png" href="Logo/Buildtech2.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .login-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      min-height: auto;
+      margin: 0;
+      padding: 0;
+    }
+    
+
+    /* Left Side - Welcome Section */
+    .welcome-section {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      color: white;
+      animation: slideInLeft 0.6s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .welcome-container {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .welcome-content h1 {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .welcome-content p {
+      font-size: 15px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    /* Welcome Image */
+    .welcome-image-box {
+      width: 100%;
+      height: 350px;
+      background: transparent;
+      border-radius: 12px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: none;
+      margin-bottom: 40px;
+    }
+
+    .welcome-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .welcome-image-box.empty {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 13px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .welcome-image-box.empty i {
+      font-size: 32px;
+    }
+
+    .welcome-features {
+      list-style: none;
+      margin: 0;
+      text-align: left;
+    }
+
+    .welcome-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .welcome-features i {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Right Side - Form Section */
+    .form-section {
+      background: linear-gradient(135deg, #f5f6fa 0%, #e9ecef 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      animation: slideInRight 0.6s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .form-box {
+      background: white;
+      padding: 45px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .form-box h2 {
+      color: #2c3e50;
+      margin: 0 0 10px 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .form-box > p {
+      color: #7f8c8d;
+      margin: 0 0 30px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Form Group */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #34495e;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #ecf0f1;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #34495e;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(52, 73, 94, 0.08);
+    }
+
+    .form-group input::placeholder {
+      color: #bdc3c7;
+    }
+
+    /* Button */
+    .btn-primary {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 8px !important;
+      padding: 12px 18px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.8px !important;
+      box-shadow: 0 4px 12px rgba(52, 73, 94, 0.25) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      margin-top: 18px !important;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 20px rgba(52, 73, 94, 0.35) !important;
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) !important;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6 !important;
+      cursor: not-allowed !important;
+    }
+
+    /* Loading Spinner */
+    .loading-spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-primary.loading {
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .btn-primary.loading .loading-spinner {
+      display: inline-block;
+    }
+
+    /* Form Footer */
+    footer.footer {
+      margin-top: 0 !important;
+    }
+    
+    .form-footer {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #ecf0f1;
+    }
+
+    .form-footer p {
+      color: #7f8c8d;
+      margin: 0 0 10px 0;
+      font-size: 13px;
+    }
+
+    .form-footer a {
+      color: #34495e;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 13px;
+    }
+
+    .form-footer a:hover {
+      color: #2c3e50;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    /* Success Popup */
+    #successPopup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      z-index: 9999;
+      text-align: center;
+      animation: popupSlide 0.4s ease-out;
+      max-width: 280px;
+      display: none;
+    }
+
+    @keyframes popupSlide {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    #successPopup.show {
+      display: block;
+    }
+
+    #successPopup img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #34495e;
+    }
+
+    #successPopup h3 {
+      color: #34495e;
+      font-size: 18px;
+      margin: 0 0 10px 0;
+      font-weight: 700;
+    }
+
+    #successPopup p {
+      color: #7f8c8d;
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    #popupOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 9998;
+      animation: fadeIn 0.3s ease-out;
+      display: none;
+    }
+
+    #popupOverlay.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .login-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-section {
+        display: none;
+      }
+
+      .form-section {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .welcome-section {
+        padding: 30px 20px;
+      }
+
+      .welcome-content h1 {
+        font-size: 32px;
+      }
+
+      .welcome-image-box {
+        height: 180px;
+        margin-bottom: 30px;
+      }
+
+      .form-section {
+        padding: 30px 15px;
+      }
+
+      .form-box {
+        padding: 35px 25px;
+      }
+
+      .form-box h2 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-section {
+        padding: 20px 15px;
+        display: flex;
+      }
+
+      .welcome-content h1 {
+        font-size: 26px;
+        margin-bottom: 12px;
+      }
+
+      .welcome-content p {
+        font-size: 13px;
+        margin-bottom: 25px;
+      }
+
+      .welcome-image-box {
+        height: 150px;
+        margin-bottom: 25px;
+      }
+
+      .welcome-features li {
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+
+      .form-box {
+        padding: 25px 20px;
+      }
+
+      .form-box h2 {
+        font-size: 22px;
+      }
+
+      .form-group input {
+        padding: 11px 13px;
+        font-size: 14px;
+      }
+
+      .btn-primary {
+        padding: 11px 16px !important;
+        font-size: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="logo-container">
+    <a href="Home.html">
+      <img src="Logo/Buildtech2.png" alt="Website Logo" class="logo">
+    </a>
+    <div class="logo-text">
+      <div class="logo-title">BUILDTECH</div>
+      <div class="logo-subtitle">Build your own PC</div>
+    </div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." class="search-bar">
+      <button class="search-btn">Search</button>
+    </div>
+
+    <div class="profile-icon" id="profile-icon" title="Login">
+      <img src="Logo/profile.png" alt="No Profile">
+    </div>
+
+    <a href="Cart.html">
+      <div class="cart">🛒</div>
+    </a>
+    <a href="" style="color: white; text-decoration: none; padding: 10px 15px; background: rgba(0,123,255,0.2); border-radius: 4px; margin: 0 10px;">
+      <i class="fas fa-comments"></i> Chat Us
+    </a>
+  </div> 
+
+  <!-- Navigation -->
+  <div class="nav-menu">
+    <a href="PcBuilder.html">PC Builder</a>
+    <a href="PcGalery.html">PC Gallery</a>
+    <a href="powerBuild.html">Power Build</a>
+    <a href="laptop.html">Laptops</a>
+    <a href="PcParts.html">PC Parts</a>
+  </div>
+
+  <!-- Success Popup & Overlay -->
+  <div id="popupOverlay"></div>
+  <div id="successPopup">
+    <img src="ADS/zani1.png" alt="Changli" onerror="this.src='Logo/profile.png'">
+    <h3 id="popupTitle">Login Successful!</h3>
+    <p id="popupMessage">Welcome back! Redirecting...</p>
+  </div>
+
+  <!-- Main Login Wrapper -->
+  <div class="login-wrapper">
+    <!-- Left Side - Welcome Section -->
+    <div class="welcome-section">
+      <div class="welcome-container">
+        <div class="welcome-content">
+          <h1>Welcome to BuildTech</h1>
+          <p>Your ultimate destination for premium PC components</p>
+          
+          <!-- Welcome Image -->
+          <div class="welcome-image-box">
+            <img src="ADS/zani1.png" alt="BuildTech Store">
+          </div>
+
+          <ul class="welcome-features">
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Premium PC Components</span>
+            </li>
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Expert Support 24/7</span>
+            </li>
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Fast Shipping</span>
+            </li>
+            <li>
+              <i class="fas fa-check"></i>
+              <span>Best Prices</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side - Form Section -->
+    <div class="form-section">
+      <div class="form-container">
+        <!-- Login Form -->
+        <div class="form-box" id="loginBox">
+          <h2>Welcome Back</h2>
+          <p>Sign in to your account</p>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="loginEmail" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="loginPassword" placeholder="Password" required>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="handleLogin(event)">
+              <span class="loading-spinner"></span>
+              <span>Login</span>
+            </button>
+          </form>
+
+          <div class="form-footer">
+            <p>Don't have an account?</p>
+            <a href="#" onclick="switchToRegister(event)">Create one</a>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div class="form-box" id="registerBox" style="display: none;">
+          <h2>Create Account</h2>
+          <p>Join BuildTech today</p>
+
+          <form id="registerForm">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="registerEmail" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="registerPassword" placeholder="Password" required>
+            </div>
+
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" id="registerConfirm" placeholder="Confirm" required>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="handleRegister(event)">
+              <span class="loading-spinner"></span>
+              <span>Register</span>
+            </button>
+          </form>
+
+          <div class="form-footer">
+            <p>Already have an account?</p>
+            <a href="#" onclick="switchToLogin(event)">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>About Us</h3>
+        <p>BuildTech is your one-stop shop for all your PC building needs. We provide high-quality components and expert advice.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@buildtech.com</p>
+        <p>Phone: +63 912 345 6789</p>
+        <p>Address: 123 Tech Street, Manila, Philippines</p>
+      </div>
+      <div class="footer-social">
+        <h3>Follow Us</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 BuildTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="function.js"></script>
+  <script>
+
+    function switchToRegister(e) {
+      e.preventDefault();
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('registerBox').style.display = 'block';
+    }
+
+    function switchToLogin(e) {
+      e.preventDefault();
+      document.getElementById('loginBox').style.display = 'block';
+      document.getElementById('registerBox').style.display = 'none';
+    }
+
+    // ===== FIXED LOGIN HANDLER WITH ADMIN CHECK =====
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const btn = e.target;
+
+      if (!email || !password) {
+        showPopupMessage('Please fill in all fields', 'warning');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('loading');
+
+      setTimeout(() => {
+        // ===== CHECK IF ADMIN =====
+        const adminId = 'admin-default';
+        const adminUser = JSON.parse(localStorage.getItem(`user-${adminId}`));
+
+        if (adminUser && adminUser.email === email && adminUser.password === password) {
+          // Admin login successful
+          adminUser.role = 'admin';
+          localStorage.setItem('currentUser', JSON.stringify(adminUser));
+          sessionStorage.setItem('isLoggedIn', 'true');
+          sessionStorage.setItem('userRole', 'admin');
+          
+          // Show admin popup
+          showAdminLoginPopup();
+          
+          setTimeout(() => {
+            window.location.href = 'Admin.html';
+          }, 1500);
+          return;
+        }
+
+        // ===== CHECK IF CUSTOMER =====
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+          // Customer login successful
+          user.role = 'customer';
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          sessionStorage.setItem('isLoggedIn', 'true');
+          sessionStorage.setItem('userRole', 'customer');
+          
+          // Show customer success popup
+          showLoginSuccessPopup();
+          
+          setTimeout(() => {
+            window.location.href = 'Home.html';
+          }, 2000);
+          return;
+        }
+
+        // ===== NO MATCH FOUND =====
+        showPopupMessage('Invalid email or password', 'error');
+        btn.disabled = false;
+        btn.classList.remove('loading');
+
+      }, 1000);
+    }
+
+    function showLoginSuccessPopup() {
+      const overlay = document.getElementById('popupOverlay');
+      const popup = document.getElementById('successPopup');
+      const title = document.getElementById('popupTitle');
+      const message = document.getElementById('popupMessage');
+      
+      title.textContent = 'Welcome!';
+      message.textContent = 'Customer login successful. Redirecting...';
+      
+      overlay.classList.add('show');
+      popup.classList.add('show');
+    }
+
+    function showAdminLoginPopup() {
+      const overlay = document.getElementById('popupOverlay');
+      const popup = document.getElementById('successPopup');
+      const title = document.getElementById('popupTitle');
+      const message = document.getElementById('popupMessage');
+      
+      title.textContent = 'Admin Access';
+      message.textContent = 'Welcome Admin! Redirecting to dashboard...';
+      
+      overlay.classList.add('show');
+      popup.classList.add('show');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value.trim();
+      const confirm = document.getElementById('registerConfirm').value.trim();
+      const btn = e.target;
+
+      if (!email || !password || !confirm) {
+        showPopupMessage('Please fill in all fields', 'warning');
+        return;
+      }
+
+      if (password.length < 6) {
+        showPopupMessage('Password must be at least 6 characters', 'warning');
+        return;
+      }
+
+      if (password !== confirm) {
+        showPopupMessage('Passwords do not match', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('loading');
+
+      setTimeout(() => {
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        if (users.find(u => u.email === email)) {
+          showPopupMessage('Email already registered', 'error');
+          btn.disabled = false;
+          btn.classList.remove('loading');
+          return;
+        }
+
+        const newUser = {
+          id: 'user-' + Date.now(),
+          email: email,
+          password: password,
+          role: 'customer',
+          createdAt: new Date().toISOString()
+        };
+
+        users.push(newUser);
+        localStorage.setItem('users', JSON.stringify(users));
+
+        showPopupMessage('✅ Registration successful! Please login.', 'success');
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        switchToLogin({ preventDefault: () => {} });
+        document.getElementById('registerForm').reset();
+      }, 1000);
+    }
+
+    // Focus effects
+    document.querySelectorAll('.form-group input').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'translateY(-2px)';
+      });
+      input.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>
